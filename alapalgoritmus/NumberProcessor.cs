@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,32 +9,47 @@ namespace alapalgoritmus
 {
     internal class NumberProcessor
     {
-        private List<int> _numbers;
+        private List<int> numbers;
 
         public NumberProcessor(List<int> numbers)
         {
-            _numbers = numbers.ToList();
+            this.numbers = numbers;
         }
 
-        private static int GetSum(System.Collections.Generic.List<int> list)
+        public List<int> GetNumbers()
         {
-            int sum;
-            return sum = list.Sum();
+            return numbers;
         }
 
-        private static double GetAverage(System.Collections.Generic.List<int> list)
+        public int GetSum()
         {
-            double average;
-            return average = list.Average();
+            return numbers.Sum();
         }
 
-        private static bool ContainsNumber(int target, System.Collections.Generic.List<int> list)
+        public double GetAverage()
         {
-            foreach (var item in list)
+            return numbers.Average();
+        }
+
+        public bool ContainsNumber(int target)
+        {
+            return numbers.Contains(target);
+        }
+
+        public void BubbleSort()
+        {
+            for (int i = 0; i < numbers.Count - 1; i++)
             {
-                if (item == target) return true;
+                for (int j = 0; j < numbers.Count - i - 1; j++)
+                {
+                    if (numbers[j] > numbers[j + 1])
+                    {
+                        int temp = numbers[j];
+                        numbers[j] = numbers[j + 1];
+                        numbers[j + 1] = temp;
+                    }
+                }
             }
-            return false;
         }
     }
 }
